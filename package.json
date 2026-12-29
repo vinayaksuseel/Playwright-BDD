@@ -1,0 +1,29 @@
+{
+  "name": "playwright",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "bdd:gen": "bddgen",
+    "test:bdd": "npm run bdd:gen && playwright test",
+    "test:bdd:headed": "npm run bdd:gen && playwright test --headed",
+    "test:bdd:qa": "npm run bdd:gen && cross-env TEST_ENV=qa playwright test",
+    "test:bdd:sit": "npm run bdd:gen && cross-env TEST_ENV=sit playwright test",
+    "test:bdd:uat": "npm run bdd:gen && cross-env TEST_ENV=uat playwright test",
+    "test:bdd:preprod": "npm run bdd:gen && cross-env TEST_ENV=preprod playwright test",
+    "test:bdd:smoke": "npm run bdd:gen && playwright test --grep @smoke",
+    "report": "playwright show-report reports/playwright"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "cross-env": "^10.1.0",
+    "playwright-bdd": "^10.0.0",
+    "typescript": "^5.9.3",
+    "xlsx": "^0.18.5"
+  }
+}
