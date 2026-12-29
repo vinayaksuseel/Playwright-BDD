@@ -11,7 +11,6 @@
     "test:bdd:sit": "npm run bdd:gen && cross-env TEST_ENV=sit playwright test",
     "test:bdd:uat": "npm run bdd:gen && cross-env TEST_ENV=uat playwright test",
     "test:bdd:preprod": "npm run bdd:gen && cross-env TEST_ENV=preprod playwright test",
-    "test:bdd:smoke": "npm run bdd:gen && playwright test --grep @smoke",
     "report": "playwright show-report reports/playwright"
   },
   "keywords": [],

@@ -1,4 +1,3 @@
-@smoke
 Feature: Open country and account combinations
   As a user
   I want to open the selected country, brand, and account in the configured environment

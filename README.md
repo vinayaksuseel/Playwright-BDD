@@ -27,9 +27,11 @@ npm run test:bdd:qa
 npm run test:bdd:sit
 npm run test:bdd:uat
 npm run test:bdd:preprod
-npm run test:bdd:smoke
+npm run test:bdd -- --grep "@test"
 npm run report
 ```
+
+To run only scenarios with a specific tag, put the tag directly above the `Scenario` or `Scenario Outline`, then pass it to Playwright with `--grep`. For example, `npm run test:bdd -- --grep "@test"` runs scenarios tagged `@test`.
 
 The framework-specific packages are `playwright-bdd`, `xlsx`, and `cross-env`; Playwright itself is already present in this workspace.
 
