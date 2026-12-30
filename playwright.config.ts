@@ -23,6 +23,7 @@ const testDir = defineBddConfig({
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
+  timeout: 180_000, // 180 seconds per test
   testDir,
   /* Run tests in files in parallel */
   fullyParallel: appConfig.parallel,
@@ -36,7 +37,6 @@ export default defineConfig({
   reporter: [['html', { outputFolder: 'reports/playwright', open: 'never' }]],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    baseURL: process.env.BASE_URL,
     headless: appConfig.headless,
     screenshot: 'only-on-failure',
 

@@ -26,13 +26,23 @@ export class BrowserManager {
       firefox: '-private-window',
     };
     const privateArgument = privateModeArgs[browserName];
+    // The device presets include a scale factor, which Playwright forbids with viewport: null.
+    const { deviceScaleFactor: _deviceScaleFactor, ...deviceOptions } =
+      devices[deviceByBrowser[browserName] as keyof typeof devices];
+    // Chromium needs this flag to maximize its headed window at launch.
+    const launchArgs = [
+      ...(isBrandedChromium ? ['--start-maximized'] : []),
+      ...(privateMode && privateArgument ? [privateArgument] : []),
+    ];
     return {
       name: browserName,
       use: {
-        ...devices[deviceByBrowser[browserName] as keyof typeof devices],
+        ...deviceOptions,
+        // Let the browser window determine the page size instead of keeping the device preset size.
+        viewport: null,
         browserName: isBrandedChromium ? 'chromium' : browserName,
         ...(isBrandedChromium ? { channel: browserName === 'edge' ? 'msedge' as const : 'chrome' as const } : {}),
-        ...(privateMode && privateArgument ? { launchOptions: { args: [privateArgument] } } : {}),
+        ...(launchArgs.length > 0 ? { launchOptions: { args: launchArgs } } : {}),
       },
     };
   }

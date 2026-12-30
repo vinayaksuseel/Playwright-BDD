@@ -21,8 +21,8 @@ function readProperties(filePath: string): Record<string, string> {
 const propertiesPath = path.resolve(process.cwd(), 'config/config.properties');
 const properties = readProperties(propertiesPath);
 
-// Choose the environment from the command line first, then the properties file, then QA.
-const environment = (process.env.TEST_ENV ?? properties.activeEnv ?? 'QA').trim().toUpperCase();
+// Choose the environment from TEST_ENV first, then ENV in the properties file, then QA.
+const environment = (process.env.TEST_ENV ?? properties.ENV ?? 'QA').trim().toUpperCase();
 const supportedEnvironments = ['QA', 'SIT', 'UAT', 'PREPROD'];
 
 // Fail early if the environment name is not one of the supported options.
@@ -50,12 +50,13 @@ export const appConfig = {
   parallel: parallelValue === 'true',
   // HEADLESS overrides config.properties; only the literal value "false" enables the browser UI.
   headless: (process.env.HEADLESS ?? properties.headless ?? 'true').toLowerCase() !== 'false',
-  /** Finds the URL property for an account, or uses BASE_URL when it is provided. */
-  getAccountUrl(accountKey: string): string {
-    const configuredUrl = process.env.BASE_URL ?? properties[`url.${accountKey}`];
-    if (!configuredUrl) {
-      throw new Error(`No URL configured for key "${accountKey}" in ${propertiesPath}`);
+  /** Reads a named setting as text and trims whitespace from its ends. */
+  getProperty(key: string): string {
+    const propertyName = key.trim();
+    const value = properties[propertyName];
+    if (value === undefined || value.trim() === '') {
+      throw new Error(`No config property "${propertyName}" found in ${propertiesPath}`);
     }
-    return configuredUrl.replace(/\/$/, '');
+    return value.trim();
   },
 };

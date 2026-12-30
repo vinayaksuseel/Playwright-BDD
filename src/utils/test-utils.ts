@@ -16,7 +16,7 @@ type ScenarioSelection = {
 /** Page helpers already bound to the current scenario by the Playwright fixture. */
 export type PageUtils = {
   captureScreenshot: (label: string) => Promise<void>;
-  highlight: (locator: Locator, color?: string, thickness?: number) => Promise<void>;
+  highlightElement: (locator: Locator, color?: string, thickness?: number) => Promise<void>;
   scrollToBottom: () => Promise<void>;
   scrollToTop: () => Promise<void>;
   scrollToElement: (locator: Locator) => Promise<void>;
