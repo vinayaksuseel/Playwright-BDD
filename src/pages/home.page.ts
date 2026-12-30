@@ -1,34 +1,32 @@
-import { expect, Locator, Page, TestInfo } from '@playwright/test';
+import { expect, Page } from '@playwright/test';
 import { homeLocators } from '../locators/home.locators';
-import { captureScreenshot, highlightElement } from '../utils/test-utils';
+import { PageUtils } from '../utils/test-utils';
 
 export class HomePage {
+  /** Keeps this scenario's browser page and shared page utilities available to page actions. */
   constructor(
     private readonly page: Page,
-    private readonly testInfo: TestInfo,
+    private readonly pageUtils: PageUtils,
   ) {}
-
-  /** Exposes report attachment from page methods without writing a screenshot file. */
-  async captureScreenshot(label: string): Promise<void> {
-    await captureScreenshot(this.page, this.testInfo, label);
-  }
-
-  /** Draws a red outline around any locator supplied by a page method or step. */
-  async highlight(element: Locator): Promise<void> {
-    await highlightElement(element);
-  }
 
   /** Opens the account-specific URL selected from config.properties. */
   async openAccountUrl(url: string): Promise<void> {
+    // Navigate the existing scenario page, then add a full-page screenshot to its report.
     await this.page.goto(url);
-    await this.captureScreenshot('After opening account URL');
+    await this.pageUtils.captureScreenshot('After opening account URL');
   }
 
-  /** Confirms navigation completed at the selected account URL and the document is visible. */
+  /** Checks the URL, fills the sample first name, scrolls down, and captures a report screenshot. */
   async expectAccountUrl(expectedUrl: string): Promise<void> {
+    // Confirm the page loaded at the expected address before interacting with its field.
     await expect(this.page).toHaveURL(expectedUrl);
-    await this.highlight(this.page.locator(homeLocators.fistname));
+
+    // Highlight and fill the sample first-name field, then show the bottom of the page.
+    await this.pageUtils.highlight(this.page.locator(homeLocators.fistname));
     await this.page.locator(homeLocators.fistname).fill('John');
-    await this.captureScreenshot('Draw border');
+    await this.pageUtils.scrollToBottom();
+
+    // Attach the resulting full-page view to the test report.
+    await this.pageUtils.captureScreenshot('Draw border');
   }
 }

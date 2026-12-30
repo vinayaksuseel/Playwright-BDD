@@ -5,7 +5,10 @@ import { BrowserManager } from './src/utils/browsermanager';
 
 const testDir = defineBddConfig({
   features: 'features/**/*.feature',
-  steps: 'src/step-definitions/**/*.ts',
+  // Include the custom test fixture so playwright-bdd can find its extended test instance.
+  steps: ['src/step-definitions/**/*.ts', 'src/fixtures/**/*.ts'],
+  // Show each Examples row's account combination as the generated test title in reports.
+  examplesTitleFormat: '<country> / <brand> / <account>',
 });
 
 /**

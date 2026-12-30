@@ -11,6 +11,7 @@ const deviceByBrowser: Record<SupportedBrowser, string> = {
 
 /** Resolves the configured browser name and creates the single Playwright project for it. */
 export class BrowserManager {
+  /** Turns a browser name from the config file into a Playwright browser project. */
   static createProject(configuredBrowser: string, privateMode: boolean): Project {
     const browser = configuredBrowser.trim().toLowerCase();
     if (!Object.hasOwn(deviceByBrowser, browser)) {
