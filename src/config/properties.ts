@@ -28,11 +28,16 @@ const privateModeValue = (process.env.PRIVATE_MODE ?? properties.privateMode ?? 
 if (privateModeValue !== 'true' && privateModeValue !== 'false') {
   throw new Error(`Invalid privateMode value "${privateModeValue}". Use true or false.`);
 }
+const parallelValue = (process.env.PARALLEL ?? properties.parallel ?? 'true').trim().toLowerCase();
+if (parallelValue !== 'true' && parallelValue !== 'false') {
+  throw new Error(`Invalid parallel value "${parallelValue}". Use true or false.`);
+}
 
 export const appConfig = {
   environment,
   browser: (process.env.BROWSER ?? properties.browser ?? 'chrome').trim().toLowerCase(),
   privateMode: privateModeValue === 'true',
+  parallel: parallelValue === 'true',
   // HEADLESS overrides config.properties; only the literal value "false" enables the browser UI.
   headless: (process.env.HEADLESS ?? properties.headless ?? 'true').toLowerCase() !== 'false',
   /** Resolves the configured URL for a composite environment/account key. */

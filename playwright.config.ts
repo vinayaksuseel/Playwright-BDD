@@ -22,13 +22,13 @@ const testDir = defineBddConfig({
 export default defineConfig({
   testDir,
   /* Run tests in files in parallel */
-  fullyParallel: true,
+  fullyParallel: appConfig.parallel,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
+  workers: appConfig.parallel ? (process.env.CI ? 1 : undefined) : 1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [['html', { outputFolder: 'reports/playwright', open: 'never' }]],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */

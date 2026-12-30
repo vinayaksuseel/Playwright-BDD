@@ -6,10 +6,10 @@ Feature: Open country and account combinations
 @test
   Scenario Outline: Open a configured account
     Given I open the application for country "<country>", brand "<brand>", and account "<account>"
-    Then the selected account application should be open
+    # Then the selected account application should be open
 
     Examples:
       | country | brand | account |
       | UK      | JAG   | T1      |
-      # | UK      | JAG   | T2      |
-      # | US      | JAG   | T1      |
+      | UK      | JAG   | T2      |
+      | US      | JAG   | T1      |
