@@ -1,9 +1,9 @@
-import { ApplicationPage } from './application.page';
+import { PageHelper } from './helper';
 import { BrowserSession } from '../utils/browser-session';
 import { PageUtils } from '../utils/test-utils';
 
 /** Page actions for Zuora; add Zuora-specific actions here as the workflow is defined. */
-export class ZuoraPage extends ApplicationPage {
+export class ZuoraPage extends PageHelper {
   constructor(
     browserSession: BrowserSession,
     private readonly pageUtils: PageUtils,
@@ -17,8 +17,4 @@ export class ZuoraPage extends ApplicationPage {
     await this.pageUtils.captureScreenshot('After opening Zuora');
   }
 
-  /** Captures an extra tab and returns its number to the caller. */
-  async openTabFromZuora(action: () => Promise<unknown>): Promise<number> {
-    return this.captureTabOpenedBy(action);
-  }
 }

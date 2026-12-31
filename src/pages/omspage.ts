@@ -1,4 +1,4 @@
-import { ApplicationPage } from './application.page';
+import { PageHelper } from './helper';
 import { BrowserSession } from '../utils/browser-session';
 import { appConfig } from '../config/properties';
 import { PageUtils } from '../utils/test-utils';
@@ -6,7 +6,7 @@ import { expect } from '@playwright/test';
 
 
 /** Page actions for OMS; put OMS-specific selectors and workflows in this file. */
-export class OmsPage extends ApplicationPage {
+export class OmsPage extends PageHelper {
   constructor(
     browserSession: BrowserSession,
     private readonly pageUtils: PageUtils,

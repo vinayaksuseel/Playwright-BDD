@@ -2,7 +2,7 @@ import { expect, Page } from '@playwright/test';
 import { BrowserSession } from '../utils/browser-session';
 
 /** Shared tab actions that each application page can use. */
-export abstract class ApplicationPage {
+export abstract class PageHelper {
   protected constructor(
     protected readonly browserSession: BrowserSession,
   ) {}
@@ -22,9 +22,9 @@ export abstract class ApplicationPage {
     await this.browserSession.switchTo(index);
   }
 
-  /** Records the number for a tab opened by an action in this application. */
-  async captureTabOpenedBy(action: () => Promise<unknown>): Promise<number> {
-    return this.browserSession.captureNewTab(action);
+  /** Waits briefly, then refreshes and returns the open tabs with their indexes. */
+  async refreshTabList(): Promise<Array<{ index: number; page: Page }>> {
+    return this.browserSession.refreshTabList();
   }
 
   /** Clicks a control by its selector; keep real application selectors in page files. */

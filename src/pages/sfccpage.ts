@@ -1,9 +1,9 @@
 import { expect } from '@playwright/test';
-import { ApplicationPage } from './application.page';
+import { PageHelper } from './helper';
 import { BrowserSession } from '../utils/browser-session';
 import { PageUtils } from '../utils/test-utils';
 
-export class SfccPage extends ApplicationPage {
+export class SfccPage extends PageHelper {
   /** SFCC uses the scenario's original tab, which is always tab 0. */
   constructor(browserSession: BrowserSession, private readonly pageUtils: PageUtils) {
     super(browserSession);

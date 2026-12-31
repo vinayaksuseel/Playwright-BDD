@@ -24,15 +24,19 @@ export class BrowserSession {
     return index;
   }
 
-  /** Waits for an app button/link to open a tab, then remembers that tab's number. */
-  async captureNewTab(action: () => Promise<unknown>): Promise<number> {
-    const [page] = await Promise.all([
-      this.context.waitForEvent('page'),
-      action(),
-    ]);
-    const index = this.registerPage(page);
-    await this.switchTo(index);
-    return index;
+  /**
+   * Waits briefly for a new tab, then syncs and returns the open tab list.
+   * Tab indexes stay stable when a tab closes. For example, if tab 1 closes,
+   * tabs 0 and 2 keep those indexes, and the next new tab gets index 3.
+   */
+  async refreshTabList(): Promise<Array<{ index: number; page: Page }>> {
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+
+    for (const page of this.context.pages()) {
+      this.registerPage(page);
+    }
+
+    return this.getAllTabs();
   }
 
   /** Adds a tab once and returns its stable, zero-based number. */

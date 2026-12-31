@@ -20,6 +20,16 @@ npm run test:bdd:uat
 npm run test:bdd:preprod
 ```
 
+Run scenarios with a specific Gherkin tag by passing Playwright's `--grep`
+option. For example, the `@test` tag on `Telematics.feature` can be run with:
+
+```text
+npm run test:bdd -- --grep "@test"
+```
+
+To run that tag in a specific environment, pass the same option to its script,
+for example `npm run test:bdd:qa -- --grep "@test"`.
+
 Open the HTML report:
 
 ```text
@@ -59,12 +69,28 @@ const environmentUrl = appConfig.getProperty(`APP_${appConfig.environment}_URL`)
 - `features/` — Gherkin scenarios and examples.
 - `src/step-definitions/stepdefinition.ts` — maps Gherkin steps to page-object calls.
 - `src/pages/` — page objects and their application actions.
-- `src/pages/application.page.ts` — common tab and locator actions for page objects.
+- `src/pages/helper.ts` — shared tab and locator helpers inherited by page objects.
 - `src/fixtures/bdd-fixtures.ts` — creates the shared session and page objects per scenario.
 - `src/utils/browser-session.ts` — tracks tabs and switches by numeric index.
 - `src/utils/test-utils.ts` — Excel and page utility functions.
 - `config/config.properties` — runtime settings and URL properties.
 - `test-data/master-data.xlsx` — test data workbook.
+
+## Page fixtures
+
+`bdd-fixtures.ts` creates the shared `BrowserSession` and page objects for each
+scenario. A step gets the page object it needs by naming it in the step's
+argument:
+
+```ts
+Then('I check the storefront', async ({ sfccPage }) => {
+  await sfccPage.expectVisible('[data-testid="home"]');
+});
+```
+
+To add a page object, import it in `bdd-fixtures.ts`, add it to the `Fixtures`
+type, and create it in `base.extend` using the shared `browserSession`. Then
+steps can receive it the same way, such as `{ newAppPage }`.
 
 ## Tab manager
 
@@ -78,15 +104,24 @@ await this.switchToTab(appTabIndex);
 await this.page.getByRole('heading', { name: 'Home' }).waitFor();
 ```
 
-Capture a tab opened by clicking a link or button. `captureTabOpenedBy()` waits for the tab, registers it, and switches to it automatically. Continue using `this.page`; no index variable or second switch is needed:
+After an action opens a tab, call `refreshTabList()` to sync the session with
+the browser context, then switch to the new tab's index. For example, if tabs
+`0`, `1`, and `2` are already tracked and this link opens tab `3`:
 
 ```ts
-await this.captureTabOpenedBy(() =>
-  this.page.getByRole('link', { name: 'Open details' }).click(),
-);
+await this.page.getByRole('link', { name: 'Open details' }).click();
+await this.refreshTabList();
+await this.switchToTab(3);
 
 await this.page.getByRole('heading', { name: 'Details' }).waitFor();
 ```
+
+`refreshTabList()` waits three seconds, then updates the session with tabs that
+are open. Tab indexes stay the same when a tab closes. For example, if tabs
+`0`, `1`, and `2` are open, then tab `1` closes and a new tab opens, the open
+tabs are `0`, `2`, and `3`. The new tab keeps index `3`; it does not take the
+closed tab's index `1`. Use the index shown in the refreshed list when
+switching.
 
 Switch among tabs inside one method:
 
@@ -98,9 +133,9 @@ async checkTabs(): Promise<void> {
   await this.switchToTab(1);
   await this.page.getByTestId('app-two-check').click();
 
-  await this.captureTabOpenedBy(() =>
-    this.page.getByTestId('open-new-tab').click(),
-  );
+  await this.page.getByTestId('open-new-tab').click();
+  await this.refreshTabList();
+  await this.switchToTab(3);
   await this.page.getByTestId('new-tab-check').waitFor();
 
   await this.switchToTab(0);
