@@ -35,8 +35,13 @@ export class OmsPage extends PageHelper {
   await expect(this.page.locator('#tc-error')).toContainText('Error: You must enter a value');
   await this.pageUtils.captureScreenshot('After opening OMS URL');
 
-  await this.browserSession.switchTo(0); 
-  await console.log(this.page.title())
-  await this.pageUtils.captureScreenshot('After opening OMS URL');
+  await this.browserSession.switchTo(0);
+  await this.page.getByRole('link', { name: 'Contact Us' }).click();
+  await this.page.waitForTimeout(5000); // Wait for 5 seconds
+  await this.refreshTabList();
+  await this.browserSession.switchTo(2); 
+  await this.page.getByRole('button').filter({ hasText: /^$/ }).click();
+  await expect(this.page.locator('#main-content')).toContainText('Contact');
+  await this.pageUtils.captureScreenshot('Contact Us page opened');
   }
 }
