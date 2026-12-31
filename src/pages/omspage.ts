@@ -3,6 +3,9 @@ import { BrowserSession } from '../utils/browser-session';
 import { appConfig } from '../config/properties';
 import { PageUtils } from '../utils/test-utils';
 import { expect } from '@playwright/test';
+import { omsContainer } from '../locators/omscontainer';
+import { sfccContainer } from '../locators/sfcccontainer';
+import { zuoraContainer } from '../locators/zuoracontainer';
 
 
 /** Page actions for OMS; put OMS-specific selectors and workflows in this file. */

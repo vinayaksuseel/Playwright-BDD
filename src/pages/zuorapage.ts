@@ -1,6 +1,9 @@
 import { PageHelper } from './helper';
 import { BrowserSession } from '../utils/browser-session';
 import { PageUtils } from '../utils/test-utils';
+import { zuoraContainer } from '../locators/zuoracontainer';
+import { sfccContainer } from '../locators/sfcccontainer';
+import { omsContainer } from '../locators/omscontainer';
 
 /** Page actions for Zuora; add Zuora-specific actions here as the workflow is defined. */
 export class ZuoraPage extends PageHelper {

@@ -2,6 +2,9 @@ import { expect } from '@playwright/test';
 import { PageHelper } from './helper';
 import { BrowserSession } from '../utils/browser-session';
 import { PageUtils } from '../utils/test-utils';
+import { sfccContainer } from '../locators/sfcccontainer';
+import { omsContainer } from '../locators/omscontainer';
+import { zuoraContainer } from '../locators/zuoracontainer';
 
 export class SfccPage extends PageHelper {
   /** SFCC uses the scenario's original tab, which is always tab 0. */

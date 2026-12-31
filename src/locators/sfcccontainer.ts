@@ -1,0 +1,15 @@
+export const sfccContainer = {
+  body: 'xpath=//body',
+  firstName: 'xpath=//*[@id="basicBootstrapForm"]/div[1]/div[1]/input',
+  renewAllButton: 'xpath=//*[@data-testid="renew-all-btn"]',
+  checkoutButton: 'xpath=//*[@data-testid="to-checkout-button"]',
+  authorizeButton: 'xpath=//*[@data-testid="authorize-forgerock"]',
+  authPage: 'xpath=//*[contains(@class,"jlr-auth-page")]',
+  email: 'xpath=//input[@type="email" or @name="email"]',
+  password: 'xpath=//input[@type="password"]',
+  signInButton: 'xpath=//button[normalize-space()="Sign in"]',
+  lastName: 'xpath=//input[@name="lastName"]',
+  addressLookup: 'xpath=//input[@placeholder="Enter full address or postcode"]',
+  lookupFirstItem: 'xpath=//*[@role="listitem" and contains(normalize-space(.),"lookup-item 1")]',
+  submitFormButton: 'xpath=//*[@data-testid="submit-form-button"]',
+};
