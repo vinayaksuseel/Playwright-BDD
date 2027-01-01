@@ -13,7 +13,10 @@ type ScenarioSelection = {
   account: string;
 };
 
-/** Test-report utilities bound to the current scenario by the Playwright fixture. */
+/** Test-report utilities bound to the current scenario by the Playwright fixture.
+ * Add a function here when its implementation needs testInfo or report attachment behavior;
+ * expose it through bdd-fixtures.ts so callers receive the current test's context automatically.
+ */
 export type PageUtils = {
   captureScreenshot: (label: string) => Promise<void>;
 };

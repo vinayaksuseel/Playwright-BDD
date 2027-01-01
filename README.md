@@ -92,6 +92,21 @@ To add a page object, import it in `bdd-fixtures.ts`, add it to the `Fixtures`
 type, and create it in `base.extend` using the shared `browserSession`. Then
 steps can receive it the same way, such as `{ newAppPage }`.
 
+## Where shared functions belong
+
+Use `PageHelper` for reusable browser and page actions that can work with the
+active `Page` and do not need test-specific information. Page objects inherit
+these methods, including `click`, `fill`, visibility checks, hover, key press,
+select option, highlighting, and scrolling.
+
+Use a fixture when a function needs per-test setup or teardown, a Playwright
+fixture value such as `testInfo`, `page`, or `context`, or scenario-specific
+sharing. Put the underlying reusable implementation in `test-utils.ts` when
+appropriate, then expose a callback from `bdd-fixtures.ts` with the current
+test's context already supplied. For example, screenshot capture needs
+`testInfo` to attach the image to the correct report, so pages call
+`pageUtils.captureScreenshot(label)` without passing `testInfo` themselves.
+
 ## Tab manager
 
 The first tab is index `0`. Each new tab is added to the shared session and receives the next index. Closed tabs keep their index; requesting a missing or closed index throws an error. `getAllTabs()` returns the open tabs with their indexes.
@@ -100,9 +115,12 @@ From a page-object method, open a URL in a new tab:
 
 ```ts
 const appTabIndex = await this.open(appUrl);
-await this.switchToTab(appTabIndex);
 await this.page.getByRole('heading', { name: 'Home' }).waitFor();
 ```
+
+`open()` already makes the new tab active, so switching to its returned index
+immediately afterward is optional unless another action may have changed the
+active tab.
 
 After an action opens a tab, call `refreshTabList()` to sync the session with
 the browser context, then switch to the new tab's index. For example, if tabs
@@ -116,8 +134,8 @@ await this.switchToTab(3);
 await this.page.getByRole('heading', { name: 'Details' }).waitFor();
 ```
 
-`refreshTabList()` waits three seconds, then updates the session with tabs that
-are open. Tab indexes stay the same when a tab closes. For example, if tabs
+`refreshTabList()` immediately updates the session with tabs that are open.
+Tab indexes stay the same when a tab closes. For example, if tabs
 `0`, `1`, and `2` are open, then tab `1` closes and a new tab opens, the open
 tabs are `0`, `2`, and `3`. The new tab keeps index `3`; it does not take the
 closed tab's index `1`. Use the index shown in the refreshed list when
@@ -145,17 +163,18 @@ async checkTabs(): Promise<void> {
 
 `this.page` inside a page object refers to the currently active tab. Call `switchToTab(index)` before using it on another tab. The Playwright `page` fixture always refers to the original tab.
 
-## Page utilities
+## Test-report utility
 
-`pageUtils` follows the active tab for screenshots and scrolling. It also highlights a supplied locator:
+`pageUtils` exposes screenshot capture, which uses the active tab and the
+current test's `testInfo` to attach the image to the report:
 
 ```ts
 await pageUtils.captureScreenshot('Current tab');
-await pageUtils.scrollToBottom();
-await pageUtils.highlightElement(this.page.getByRole('heading', { name: 'Home' }));
 ```
 
-Available methods are `captureScreenshot(label)`, `scrollToBottom()`, `scrollToTop()`, `scrollToElement(locator)`, and `highlightElement(locator, color?, thickness?)`.
+Other shared page actions such as scrolling and highlighting are methods on
+`PageHelper`, so page objects can call them directly, for example
+`await this.scrollToBottom()` or `await this.highlightElement(locator)`.
 
 ## Excel data
 

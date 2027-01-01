@@ -17,6 +17,9 @@ type Fixtures = {
 };
 
 export const test = base.extend<Fixtures>({
+  // Add a capability here when it needs per-test setup/teardown, a Playwright fixture value
+  // (such as testInfo, page, or context), or must be shared with the current scenario's objects.
+  // If it is a plain reusable page action with no test-specific context, put it in PageHelper instead.
   // Keep test-report work here so testInfo stays inside the fixture; page actions live in PageHelper.
   pageUtils: async ({ browserSession }, use, testInfo) => {
     await use({
