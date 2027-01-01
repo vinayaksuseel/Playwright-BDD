@@ -16,7 +16,7 @@ export class SfccPage extends PageHelper {
   async openAccountUrl(url: string): Promise<void> {
     // Navigate the existing scenario page, then add a full-page screenshot to its report.
     await this.page.goto(url);
-    await this.pageUtils.highlightElement(this.page.getByTestId('renew-all-btn'));
+    await this.highlightElement(this.page.getByTestId('renew-all-btn'));
     await this.pageUtils.captureScreenshot('After opening account URL');
   }
 
@@ -31,7 +31,7 @@ export class SfccPage extends PageHelper {
 
   async Login(username: string, password: string): Promise<void> {
     // Confirm the page loaded at the expected address before interacting with its field.
-   await this.page.getByTestId('authorize-forgerock').click();
+  await this.page.getByTestId('authorize-forgerock').click();
   await this.page.locator('.jlr-auth-page').click();
   await this.page.getByRole('textbox', { name: 'Email address' }).click();
   await this.page.getByRole('textbox', { name: 'Email address' }).fill(username);
@@ -43,7 +43,7 @@ export class SfccPage extends PageHelper {
   }
 
   async BillingAddress(FirstName: string, LastName: string): Promise<void> {
-     await this.page.getByRole('textbox', { name: 'First name' }).click();
+  await this.page.getByRole('textbox', { name: 'First name' }).click();
   await this.page.getByRole('textbox', { name: 'First name' }).fill(FirstName);
   await this.page.getByRole('textbox', { name: 'Last name' }).click();
   await this.page.getByRole('textbox', { name: 'Last name' }).fill(LastName);

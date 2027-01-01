@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { Locator, Page, TestInfo } from '@playwright/test';
+import { Page, TestInfo } from '@playwright/test';
 import * as XLSX from 'xlsx';
 
 const workbookPath = path.resolve(process.cwd(), 'test-data/master-data.xlsx');
@@ -13,13 +13,9 @@ type ScenarioSelection = {
   account: string;
 };
 
-/** Page helpers already bound to the current scenario by the Playwright fixture. */
+/** Test-report utilities bound to the current scenario by the Playwright fixture. */
 export type PageUtils = {
   captureScreenshot: (label: string) => Promise<void>;
-  highlightElement: (locator: Locator, color?: string, thickness?: number) => Promise<void>;
-  scrollToBottom: () => Promise<void>;
-  scrollToTop: () => Promise<void>;
-  scrollToElement: (locator: Locator) => Promise<void>;
 };
 
 // TestInfo is unique to each Playwright test, keeping parallel scenarios isolated.
@@ -125,40 +121,3 @@ export async function captureScreenshot(
   });
 }
 
-/** Outlines a matched element without changing the page layout. */
-export async function highlightElement(
-  element: Locator,
-  color = 'red',
-  thickness = 3,
-): Promise<void> {
-  // An outline is visible but does not resize or move the selected element.
-  await element.evaluate((node, options) => {
-    const htmlElement = node as HTMLElement;
-    htmlElement.style.setProperty('outline', `${options.thickness}px solid ${options.color}`, 'important');
-    htmlElement.style.setProperty('outline-offset', '2px', 'important');
-  }, { color, thickness });
-}
-
-/** Scrolls the current page to its bottom edge. */
-export async function scrollToBottom(page: Page): Promise<void> {
-  // Use the larger document height so pages with different body layouts reach the bottom.
-  await page.evaluate(() => {
-    const pageHeight = Math.max(
-      document.body.scrollHeight,
-      document.documentElement.scrollHeight,
-    );
-    window.scrollTo({ top: pageHeight, behavior: 'instant' });
-  });
-}
-
-/** Scrolls the current page to its top edge. */
-export async function scrollToTop(page: Page): Promise<void> {
-  // Scroll instantly so the next test action starts at the top without animation delay.
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-}
-
-/** Scrolls an element into the visible area of the current page. */
-export async function scrollToElement(element: Locator): Promise<void> {
-  // Playwright waits until the element is visible before continuing.
-  await element.scrollIntoViewIfNeeded();
-}

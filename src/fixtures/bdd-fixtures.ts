@@ -6,10 +6,6 @@ import { ZuoraPage } from '../pages/zuorapage';
 import {
   PageUtils,
   captureScreenshot,
-  highlightElement,
-  scrollToBottom,
-  scrollToElement,
-  scrollToTop,
 } from '../utils/test-utils';
 
 type Fixtures = {
@@ -21,15 +17,11 @@ type Fixtures = {
 };
 
 export const test = base.extend<Fixtures>({
-  // These helpers follow the active tab, so they work after switching applications.
+  // Keep test-report work here so testInfo stays inside the fixture; page actions live in PageHelper.
   pageUtils: async ({ browserSession }, use, testInfo) => {
     await use({
       // Attach a screenshot of the currently selected tab to this scenario's report.
       captureScreenshot: (label) => captureScreenshot(browserSession.currentPage, testInfo, label),
-      highlightElement: (locator, color, thickness) => highlightElement(locator, color, thickness),
-      scrollToBottom: () => scrollToBottom(browserSession.currentPage),
-      scrollToTop: () => scrollToTop(browserSession.currentPage),
-      scrollToElement: (locator) => scrollToElement(locator),
     });
   },
 

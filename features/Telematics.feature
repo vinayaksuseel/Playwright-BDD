@@ -8,5 +8,5 @@ Feature: Telematics
     Examples:
       | country | brand | account |
       | UK      | JAG   | T1      |
-      # | UK      | JAG   | T2      |
+      | UK      | JAG   | T2      |
       # | US      | JAG   | T1      |

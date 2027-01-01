@@ -49,7 +49,7 @@ Then('User can see and validate the orders in OMS', async ({ omsPage , $testInfo
  
   const Username = readExcelData('OMS',`OMS_${appConfig.environment}`, 'Username');
   const Password = readExcelData('OMS', `OMS_${appConfig.environment}`, 'Password');
-
+ 
  await omsPage.openOMSUrl();
  await omsPage.loginOMS(Username, Password);
   

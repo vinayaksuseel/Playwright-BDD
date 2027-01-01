@@ -25,13 +25,11 @@ export class BrowserSession {
   }
 
   /**
-   * Waits briefly for a new tab, then syncs and returns the open tab list.
+   * Syncs with Playwright's open pages and returns the current tab list.
    * Tab indexes stay stable when a tab closes. For example, if tab 1 closes,
    * tabs 0 and 2 keep those indexes, and the next new tab gets index 3.
    */
   async refreshTabList(): Promise<Array<{ index: number; page: Page }>> {
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-
     for (const page of this.context.pages()) {
       this.registerPage(page);
     }
